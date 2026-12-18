@@ -1,0 +1,29 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Эмулируем SSE4.1-4.2 на Core 2 Duo.</title>
+<style type="text/css">
+body,td,th {
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 16px;
+	color: #FFF;
+}
+body {
+	background-color: #000;
+}
+</style>
+</head>
+
+<body>
+<p><strong>Эмулируем SSE4.1-4.2 на Core 2 Duo.</strong></p>
+<p>Я написал эмулятор для старых процессоров, который делает так чтобы проги, требующие SSE4.1 и 4.2 работали на процах вроде Merom, Penryn и старых Xeon, которые этими инструкциями обделены. Работает драйвер в нулевом кольце защиты, то бишь грузится вместе с самой ОС, а не как Intel SDE, который эмулирует все. Мой драйвер перехватывает исключения #UD, и пересчитывает непонятные процессору инструкции.</p>
+<p>Написан на языке Rust с ассемблерными вставками, компилируется через MSYS2-CLANG64, поддерживается винда от XP x64/2003. Но начиная с висты надо убрать PatchGuard, иначе будет синий экран с CRITICAL_STRUCTURE_CORRUPTION. Убрать его можно с помощью <a href="https://github.com/mattiwatti/efiguard">EfiGuard</a> или <a href="https://github.com/Fyyre/UPGDSED">UPGDSED</a>.</p>
+<p>Не претендует на законченность и стабильность, является экспериментальной поделкой. Эмуляция CPUID реализована не будет, только перехват #UD, так как потребуется в разы больше кода и прослоек. Скачивать драйвер на свой страх и риск.</p>
+<p>Чтобы поставить, скачайте zip с драйвером и запустите install.cmd от админа, это поставит службу с ним. В случае проблем загрузитесь в безопасный режим и вызовите remove.cmd из того же архива. Инструкции по сборке README.txt в архиве с кодом. Лицензия драйвера и тестов - LGPL3.0.</p>
+<p>Ниже скрины работы тестов драйвера (их можно скачать также, экзешники и pb коды в одном архиве) на 8.1 на ноутбуке Asus PRO50Sl, камень T7500.</p>
+<p><img src="ssetest1.jpg" width="550" height="350" /> <img src="ssetest2.jpg" width="550" height="350" /></p>
+<p><a href="https://github.com/notepad1920/ScheiSSE/releases/download/v0.1.0/ScheiSSE-v0.1.0.zip">Скачать драйвер</a> | <a href="https://github.com/notepad1920/ScheiSSE/releases/download/v0.1.0/ScheiSSE-v0.1.0-src.zip">Скачать исходники</a> | <a href="https://github.com/notepad1920/ScheiSSE/releases/download/v0.1.0/ssetests.zip">Скачать тесты</a><br />
+</p>
+</body>
+</html>

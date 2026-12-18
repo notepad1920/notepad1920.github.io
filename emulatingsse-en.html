@@ -1,0 +1,29 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Emulating SSE4.1-4.2 on Core 2 Duo.</title>
+<style type="text/css">
+body,td,th {
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 16px;
+	color: #FFF;
+}
+body {
+	background-color: #000;
+}
+</style>
+</head>
+
+<body>
+<p><strong>Emulating SSE4.1-4.2 on Core 2 Duo.</strong></p>
+<p>I’ve written an emulator for older processors that allows programs requiring SSE4.1 and 4.2 instruction sets to run on CPUs such as Merom, Penryn, and older Xeons that lack these instructions. The driver operates in Ring 0, meaning it loads alongside the operating system itself; this differs from Intel SDE, which emulates everything. My driver intercepts #UD exceptions and recalculates the instructions that the processor doesn’t recognize.</p>
+<p>Written in Rust with assembly inserts and compiled using MSYS2-CLANG64, it supports Windows versions starting from XP x64/2003. However, from Windows Vista onwards, PatchGuard must be disabled; otherwise, a blue screen with the error CRITICAL_STRUCTURE_CORRUPTION will occur. This can be done using <a href="https://github.com/mattiwatti/efiguard">EfiGuard</a> or <a href="https://github.com/Fyyre/UPGDSED">UPGDSED</a>.</p>
+<p>This is an experimental project; it is neither complete nor stable. There will be no CPUID emulation, only #UD interception as implementing full emulation would require significantly more code and additional abstraction layers. Download and use this driver at your own risk.</p>
+<p>To install, download the driver ZIP file and run install.cmd as an administrator; this will install the associated service. If any issues arise, boot into safe mode and run remove.cmd from the same archive. Build instructions can be found in the README.txt file included in the source code archive. The driver and tests are licensed under LGPL 3.0.</p>
+<p>Below are screenshots showing the driver tests in action (you can also download them, the executables and PB code are included in a single archive). These were run on Windows 8.1 on an Asus PRO50Sl laptop, equipped with a T7500.</p>
+<p><img src="ssetest1.jpg" width="550" height="350" /> <img src="ssetest2.jpg" width="550" height="350" /></p>
+<p><a href="https://github.com/notepad1920/ScheiSSE/releases/download/v0.1.0/ScheiSSE-v0.1.0.zip">Download driver</a> | <a href="https://github.com/notepad1920/ScheiSSE/releases/download/v0.1.0/ScheiSSE-v0.1.0-src.zip">Download source code</a> | <a href="https://github.com/notepad1920/ScheiSSE/releases/download/v0.1.0/ssetests.zip">Download tests</a><br />
+</p>
+</body>
+</html>
